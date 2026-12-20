@@ -1,0 +1,32 @@
+﻿# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node et builds locaux
+node_modules/
+dist/
+coverage/
+
+# IDE et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+*.bak

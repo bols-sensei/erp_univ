@@ -1,0 +1,7 @@
+{
+  "name": "erp-universitaire-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": { "build:css": "node tools/build_css.mjs" },
+  "devDependencies": { "tailwindcss": "^4.3.3" }
+}

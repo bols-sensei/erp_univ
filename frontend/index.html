@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Présence universitaire</title>
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 antialiased">
+
+  <div id="coque" class="min-h-dvh lg:pl-24">
+    <!-- En-tête commun à toutes les pages : titre + indicateur réseau -->
+    <header class="sticky top-0 z-30 bg-slate-50/90 px-4 pb-3 backdrop-blur md:px-8"
+            style="padding-top:max(env(safe-area-inset-top),.75rem)">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-3">
+        <h1 id="titre-page" class="truncate text-2xl font-extrabold tracking-tight md:text-3xl"></h1>
+        <div class="flex items-center gap-2">
+          <a id="grille" href="#/modules" aria-label="Modules" class="hidden h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition-all active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="h-5 w-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
+          </a>
+          <a id="cloche" href="#/notifications" aria-label="Notifications" class="relative hidden h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition-all active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="h-5 w-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg>
+            <span data-badge class="absolute -right-1 -top-1 hidden min-w-5 rounded-full bg-red-600 px-1 text-center text-[11px] font-bold leading-5 text-white"></span>
+          </a>
+          <div id="reseau" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="vue" class="mx-auto max-w-5xl px-4 pb-36 md:px-8 lg:pb-12"></main>
+  </div>
+
+  <!-- Navigation : barre basse sur mobile, rail latéral sur grand écran. Le bouton central est le FAB. -->
+  <nav id="nav" aria-label="Navigation principale"
+       class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur lg:inset-y-0 lg:right-auto lg:w-24 lg:border-r lg:border-t-0"
+       style="padding-bottom:env(safe-area-inset-bottom)">
+    <ul class="mx-auto flex max-w-md items-end justify-around px-2 pt-1.5 lg:h-full lg:max-w-none lg:flex-col lg:items-center lg:justify-start lg:gap-1 lg:px-0 lg:pt-6">
+      <li><a id="nav-1" href="#" class="nav-lien"></a></li>
+      <li><a id="nav-2" href="#" class="nav-lien"></a></li>
+      <li class="lg:order-first lg:mb-6">
+        <button id="fab" type="button" aria-label="Ajouter"
+                class="-mt-8 flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg shadow-blue-600/30 transition-all hover:bg-blue-700 active:scale-95 lg:mt-0 lg:h-14 lg:w-14"></button>
+      </li>
+      <li><a id="nav-3" href="#" class="nav-lien"></a></li>
+      <li><a id="nav-4" href="#" class="nav-lien"></a></li>
+    </ul>
+  </nav>
+
+  <div id="feuille-racine"></div>
+  <div id="toasts" class="pointer-events-none fixed inset-x-0 top-0 z-[60] flex flex-col items-center gap-2 px-4"
+       style="padding-top:max(env(safe-area-inset-top),.75rem)"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

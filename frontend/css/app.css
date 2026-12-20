@@ -1,0 +1,58 @@
+/* ---- Zéro scrollbar visible, défilement conservé ---- */
+* { -ms-overflow-style: none; scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+
+html { -webkit-tap-highlight-color: transparent; }
+body { min-height: 100dvh; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Écrans publics (connexion) : pas de navigation */
+body[data-public] #nav { display: none; }
+body[data-public] #coque { padding-left: 0; }
+
+/* ---- Navigation ---- */
+.nav-lien {
+  display: flex; flex-direction: column; align-items: center; gap: .125rem;
+  min-width: 4rem; padding: .5rem .5rem; border-radius: 1rem;
+  font-size: .75rem; font-weight: 600; color: #64748b; transition: all .15s;
+}
+.nav-lien:active { transform: scale(.95); }
+.nav-lien[aria-current="page"] { color: #2563eb; }
+@media (min-width: 1024px) { .nav-lien { width: 4.75rem; padding: .75rem .25rem; } .nav-lien:hover { background: #f1f5f9; } }
+
+/* ---- Focus clavier visible ---- */
+:focus-visible { outline: 3px solid rgba(37, 99, 235, .45); outline-offset: 2px; }
+
+/* ---- Rail de quota : échelle graduée par dixièmes, comme une jauge clinique ---- */
+.rail { position: relative; height: .625rem; overflow: hidden; border-radius: 9999px; background: #e2e8f0; }
+.rail--grand { height: 1rem; }
+.rail__remplissage { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: inherit; }
+.rail__graduations {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(to right, rgba(255,255,255,.9) 1.5px, transparent 1.5px);
+  background-size: 10% 100%;
+}
+.rail--debloque .rail__remplissage {
+  background-image: repeating-linear-gradient(135deg, #f97316 0 6px, #fb923c 6px 12px);
+}
+/* Un seul moment orchestré : le remplissage au premier affichage du tableau de bord */
+.rail--entree .rail__remplissage { animation: remplir .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes remplir { from { width: 0; } }
+
+/* ---- Feuille (bottom sheet) : réponse à une action de l'utilisateur ---- */
+.feuille { animation: monter .26s cubic-bezier(.2,.8,.2,1); }
+@keyframes monter { from { transform: translateY(24px); opacity: 0; } }
+.toast { animation: monter .2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- Impression d'un reçu : uniquement la feuille du reçu ---- */
+@media print {
+  body { background: #fff !important; }
+  #nav, header, #fab, #reseau, .no-print, [data-toast] { display: none !important; }
+  #coque { padding: 0 !important; }
+  main#vue { padding: 0 !important; max-width: none !important; }
+  .recu-feuille { box-shadow: none !important; border: 1px solid #cbd5e1; break-inside: avoid; }
+}
