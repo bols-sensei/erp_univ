@@ -1,7 +1,7 @@
 {
-  "name": "Présence universitaire",
-  "short_name": "Présence",
-  "description": "Gestion de la présence des étudiants et des professeurs",
+  "name": "Campusia",
+  "short_name": "Campusia",
+  "description": "Plateforme de gestion des services universitaires",
   "lang": "fr",
   "start_url": "/#/accueil",
   "scope": "/",
